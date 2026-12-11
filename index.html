@@ -31,7 +31,7 @@
   <script src="config.js" defer></script>
   <script src="contact.js" defer></script>
   <script src="app.js?v=20261111" defer></script>
-  <script src="student-portal.js?v=20261211" defer></script>
+  <script src="student-portal.js?v=20261211-static1" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -268,13 +268,14 @@
         <div class="student-portal-heading"><div><p class="eyebrow">آرشیو دوره · ویژهٔ شرکت‌کنندگان</p><h3 id="student-panel-title">جلسات ضبط‌شدهٔ دوره</h3></div><span class="student-portal-count">۶ جلسه</span></div>
         <div class="student-login" id="login-panel">
           <div class="student-login-copy"><h4>ادامهٔ یادگیری، همین‌جا.</h4><p>با حساب دریافتی از برگزارکننده وارد شوید و لینک جلسات را ببینید.</p><p class="student-course-name">مهندسی عامل‌های هوشمند <bdi>V1.1</bdi><br>۱۱ و ۱۲ آذر ۱۴۰۵</p></div>
-          <form id="login-form" method="post" action="/api/login" aria-label="ورود دانشجویان دوره">
+          <form id="login-form" method="post" aria-label="ورود دانشجویان دوره">
             <label for="username">نام کاربری</label><input id="username" name="username" dir="ltr" autocomplete="username" placeholder="student1" maxlength="40" required disabled>
             <label for="password">رمز عبور</label><input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="256" required disabled>
             <button id="login-button" type="submit" class="button dark" disabled>ورود و مشاهدهٔ جلسات <span aria-hidden="true">←</span></button>
-            <p class="student-status" id="login-status" role="status" aria-live="polite">در حال اتصال به بخش دانشجویان…</p>
+            <p class="student-status" id="login-status" role="status" aria-live="polite">در حال آماده‌سازی ورود…</p>
             <noscript><p>برای ورود، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
           </form>
+          <p class="student-access-note">با تازه‌کردن صفحه، دوباره وارد شوید.</p>
         </div>
         <div id="lessons-panel" hidden>
           <div class="student-session-heading"><p>خوش آمدید، <bdi id="student-name"></bdi></p><button id="logout" type="button" class="student-logout">خروج از حساب</button></div>

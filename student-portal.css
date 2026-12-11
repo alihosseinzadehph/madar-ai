@@ -16,6 +16,7 @@
 .student-session-heading bdi { font: 14px Arial, sans-serif; }
 .student-logout { background: transparent; color: var(--ink); min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 7px; }
 .student-session-note { color: #47615a; font-size: 14px; margin-top: 18px; }
+.student-access-note { grid-column: 1 / -1; color: #47615a; font-size: 12px; }
 .student-lesson-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
 .student-lesson { padding: 24px; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; }
 .student-lesson small { color: #47615a; }
