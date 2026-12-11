@@ -27,9 +27,11 @@
   <link rel="preload" href="assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="launch.css?v=20261111">
+  <link rel="stylesheet" href="student-portal.css?v=20261211">
   <script src="config.js" defer></script>
   <script src="contact.js" defer></script>
   <script src="app.js?v=20261111" defer></script>
+  <script src="student-portal.js?v=20261211" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -251,18 +253,36 @@
           <dl class="course-facts"><div><dt>چهارشنبه و پنج‌شنبه</dt><dd>۱۱ و ۱۲ آذر ۱۴۰۵</dd></div><div><dt>هر روز صبح</dt><dd><bdi>۹:۰۰ تا ۱۲:۳۰</bdi></dd></div></dl>
           <div class="course-path"><span><b>فهم مدل</b><small>توانایی و محدودیت</small></span><i aria-hidden="true">←</i><span><b>ساخت ایجنت</b><small>پرامپت و ابزار</small></span><i aria-hidden="true">←</i><span><b>بهبود و پروژه</b><small>آزمون و بازخورد</small></span></div>
           <p class="course-balance">۲ جلسهٔ مفهومی + ۴ جلسهٔ عملی، با یک نگاه مشترک به تعامل و رفتار سیستم.</p>
-          <div class="course-actions" role="group" aria-label="ثبت‌نام دوره">
-            <a class="button dark" href="https://pay.sharif.edu/form2/3/160598/36000000">ثبت‌نام حضوری <span aria-hidden="true">↖</span></a>
-            <a class="button dark" href="https://pay.sharif.edu/form2/3/160598/32000000">ثبت‌نام آنلاین <span aria-hidden="true">↖</span></a>
+          <div class="course-actions" role="group" aria-label="جلسات ضبط‌شدهٔ دوره">
+            <a class="button dark" href="#student-panel">ورود دانشجویان و جلسات دوره <span aria-hidden="true">↓</span></a>
           </div>
           <div class="course-resource-actions">
             <a class="text-link" href="notes.pdf" type="application/pdf">مشاهدهٔ درسنامه (PDF) <span aria-hidden="true">↖</span></a>
             <button class="text-link" type="button" data-course="intro">آشنایی با دوره <span aria-hidden="true">←</span></button>
           </div>
-          <p class="course-logistics">برگزاری حضوری در برج فناوری شریف. ظرفیت حضوری محدود است.</p>
+          <p class="course-logistics">دوره در ۱۱ و ۱۲ آذر ۱۴۰۵ برگزار شد. شرکت‌کنندگان با حساب دانشجویی به لینک جلسات دسترسی دارند.</p>
         </div>
         <a class="course-poster-preview" href="assets/course/poster.html" target="_blank" rel="noopener" aria-label="مشاهدهٔ پوستر کامل دوره در صفحهٔ جدید"><div class="course-cover"><div class="course-cover-top"><span>مَدار</span><small lang="en" dir="ltr">V1.1</small></div><div class="course-cover-title"><p>آموزش با نگاه سیستم‌های پیچیده</p><h4>مهندسی<br>عامل‌های هوشمند</h4><p class="course-cover-english" lang="en" dir="ltr">AI Agent Engineering</p></div><svg class="course-cover-diagram" viewBox="0 0 300 125" role="img" aria-label="نمای مفهومی ارتباط و بازخورد میان عامل‌ها"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="39" cy="62" r="23"/><path d="M72 62H122M142 62L190 24L250 34L276 86L216 108L142 62L250 34M190 24L216 108L276 86M142 62L276 86"/><circle cx="142" cy="62" r="10" fill="#121b3b"/><circle cx="190" cy="24" r="8" fill="#121b3b"/><circle cx="250" cy="34" r="9" fill="#121b3b"/><circle cx="276" cy="86" r="8" fill="#121b3b"/><circle cx="216" cy="108" r="9" fill="#121b3b"/></g></svg><div class="course-cover-facts"><strong>۱۱ و ۱۲ آذر ۱۴۰۵</strong><span>۶ جلسه · حضوری و آنلاین</span></div></div><span>مشاهدهٔ پوستر دوره <i aria-hidden="true">↗</i></span></a>
       </article>
+      <section id="student-panel" class="student-portal" aria-labelledby="student-panel-title">
+        <div class="student-portal-heading"><div><p class="eyebrow">آرشیو دوره · ویژهٔ شرکت‌کنندگان</p><h3 id="student-panel-title">جلسات ضبط‌شدهٔ دوره</h3></div><span class="student-portal-count">۶ جلسه</span></div>
+        <div class="student-login" id="login-panel">
+          <div class="student-login-copy"><h4>ادامهٔ یادگیری، همین‌جا.</h4><p>با حساب دریافتی از برگزارکننده وارد شوید و لینک جلسات را ببینید.</p><p class="student-course-name">مهندسی عامل‌های هوشمند <bdi>V1.1</bdi><br>۱۱ و ۱۲ آذر ۱۴۰۵</p></div>
+          <form id="login-form" method="post" action="/api/login" aria-label="ورود دانشجویان دوره">
+            <label for="username">نام کاربری</label><input id="username" name="username" dir="ltr" autocomplete="username" placeholder="student1" maxlength="40" required disabled>
+            <label for="password">رمز عبور</label><input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="256" required disabled>
+            <button id="login-button" type="submit" class="button dark" disabled>ورود و مشاهدهٔ جلسات <span aria-hidden="true">←</span></button>
+            <p class="student-status" id="login-status" role="status" aria-live="polite">در حال اتصال به بخش دانشجویان…</p>
+            <noscript><p>برای ورود، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+          </form>
+        </div>
+        <div id="lessons-panel" hidden>
+          <div class="student-session-heading"><p>خوش آمدید، <bdi id="student-name"></bdi></p><button id="logout" type="button" class="student-logout">خروج از حساب</button></div>
+          <p class="student-session-note">جلسهٔ مورد نظر را انتخاب کنید. لینک ضبط در صفحهٔ جدید باز می‌شود.</p>
+          <div id="lesson-list" class="student-lesson-list"></div>
+          <p class="student-status" id="lesson-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </section>
     <section id="approach" class="approach-section"><div class="container approach-grid"><div><p class="eyebrow">هستهٔ نگاه مَدار</p><h2>فیزیک سیستم‌های پیچیده،<br>برای مسئله‌های واقعی.</h2><p>یک ایجنت، مجموعه‌ای از مدل، داده، ابزار و تصمیم‌هاست. ما از پیشینهٔ فیزیک، آمار و تحلیل کمی برای فهم ارتباط این اجزا استفاده می‌کنیم؛ تا نتیجهٔ اجرا را ببینیم، خطا را پیدا کنیم و مسیر بهبود را بسازیم.</p><span class="method-signature" dir="ltr">INTERACTION → FEEDBACK → ADAPTATION</span></div><div class="method-list"><article><span>۰۱</span><div><h3>ارتباط اجزا را می‌بینیم</h3><p>تغییر یک ورودی می‌تواند بر چند تصمیم اثر بگذارد؛ مسئله را در شبکهٔ این ارتباط‌ها بررسی می‌کنیم.</p></div></article><article><span>۰۲</span><div><h3>با بازخورد بهتر می‌کنیم</h3><p>ثبت مراحل اجرا و بازبینی نتیجه کمک می‌کند خطاها را بشناسیم و تصمیم بعدی را اصلاح کنیم.</p></div></article><article><span>۰۳</span><div><h3>در شرایط متغیر می‌آزماییم</h3><p>کیفیت، هزینه و رفتار سیستم را با ورودی‌های تازه می‌سنجیم؛ محدودیت‌ها بخشی از نتیجه‌اند.</p></div></article></div></div></section>
     <section id="build" class="build-section" aria-labelledby="build-title"><div class="container">
@@ -295,11 +315,10 @@
       <h3>تصویر کلی مسیر</h3>
       <ol id="dialog-syllabus"><li>مدل‌های زبانی و مرزهای توانایی و استدلال</li><li>تعامل، بازخورد و رفتار غیرخطی در سیستم‌های AI</li><li>پرامپت هدفمند و اتصال ابزار</li><li>از گردش‌کار تا اولین ایجنت</li><li>ثبت اجرا، ارزیابی خطا و بهبود عملکرد</li><li>پروژه و تجربهٔ همکاری یک یا دو ایجنت</li></ol>
       <div class="dialog-outcome"><span>مدرسان</span><strong>شاهین روحانی، رضا جعفری، علی حسینی اسفیدواجانی و علی حسین‌زاده</strong></div>
-      <p class="dialog-note">دو جلسهٔ مفهومی و چهار جلسهٔ عملی. برگزاری حضوری در برج فناوری شریف است و ظرفیت حضوری محدود است.</p>
-      <div class="course-actions" role="group" aria-label="ثبت‌نام دوره">
-        <a class="button dark" href="https://pay.sharif.edu/form2/3/160598/36000000">ثبت‌نام حضوری <span aria-hidden="true">↖</span></a>
-        <a class="button dark" href="https://pay.sharif.edu/form2/3/160598/32000000">ثبت‌نام آنلاین <span aria-hidden="true">↖</span></a>
-      </div>
+      <p class="dialog-note">دوره شامل دو جلسهٔ مفهومی و چهار جلسهٔ عملی است. شرکت‌کنندگان برای دسترسی به جلسات ضبط‌شده، وارد پنل دانشجویی شوند.</p>
+      <div class="course-actions" role="group" aria-label="جلسات ضبط‌شدهٔ دوره">
+            <a class="button dark" href="#student-panel">ورود دانشجویان و جلسات دوره <span aria-hidden="true">↓</span></a>
+          </div>
       <div class="course-resource-actions">
         <a class="text-link" href="notes.pdf" type="application/pdf">مشاهدهٔ درسنامه (PDF) <span aria-hidden="true">↖</span></a>
         <a class="text-link" href="assets/course/madar-course-poster.jpg" download>دریافت پوستر <span aria-hidden="true">↓</span></a>

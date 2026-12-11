@@ -1,0 +1,26 @@
+.student-portal { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: #fffef9; scroll-margin-top: 16px; }
+.student-portal .student-portal-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.student-portal .eyebrow { margin-bottom: 8px; color: #47615a; }
+.student-portal h3 { font-size: 26px; }
+.student-portal-count { padding: 6px 14px; border: 1px solid var(--line); border-radius: 30px; white-space: nowrap; font-size: 13px; }
+.student-portal .student-login { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; padding-top: 28px; }
+.student-login-copy h4 { font-size: 22px; font-weight: 650; margin: 0 0 12px; }
+.student-login-copy p { color: #47615a; max-width: 380px; }
+.student-login-copy .student-course-name { display: inline-block; font-size: 13px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 14px; }
+.student-portal form { display: grid; align-content: start; }
+.student-portal label { margin-bottom: 5px; font-size: 14px; }
+.student-portal input { width: 100%; min-height: 48px; border: 1px solid #aebfb2; padding: 9px 13px; border-radius: 7px; background: white; margin-bottom: 16px; color: var(--ink); }
+.student-portal button:disabled, .student-portal input:disabled { opacity: .6; cursor: not-allowed; }
+.student-status { min-height: 28px; margin-top: 10px; font-size: 13px; color: #8b3529; }
+.student-session-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; }
+.student-session-heading bdi { font: 14px Arial, sans-serif; }
+.student-logout { background: transparent; color: var(--ink); min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 7px; }
+.student-session-note { color: #47615a; font-size: 14px; margin-top: 18px; }
+.student-lesson-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.student-lesson { padding: 24px; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; }
+.student-lesson small { color: #47615a; }
+.student-lesson h4 { font-size: 22px; font-weight: 650; margin: 10px 0; }
+.student-lesson a { display: flex; align-items: center; min-height: 46px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; font-weight: 600; }
+.student-lesson a:hover { text-decoration: underline; }
+@media (max-width: 820px) { .student-portal .student-login { gap: 30px; } .student-lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .student-portal { padding: 22px; } .student-portal .student-login { grid-template-columns: 1fr; gap: 24px; } .student-portal h3 { font-size: 22px; } .student-login-copy .student-course-name { margin-top: 16px; } .student-lesson-list { grid-template-columns: 1fr; } }

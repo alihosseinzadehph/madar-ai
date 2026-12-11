@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "start": "node tools/preview.mjs",
-    "check": "node --check app.js && node --check config.js && node --check contact.js && node --check tools/preview.mjs"
+    "check": "node --check app.js && node --check config.js && node --check contact.js && node --check student-portal.js && node --check tools/preview.mjs"
   }
 }

@@ -38,7 +38,7 @@ Forest green carries text and the product section; ivory is the reading surface;
 
 ## Typography
 
-Use the bundled Vazirmatn variable font. Headings use weight 650–780; prose 400–500. Persian is RTL; URLs, phone numbers and times use isolated bidirectional spans. Avoid tiny captions for important course facts. Use only the four portraits and the parent-company/Sharif logos explicitly supplied for the course by the user. Keep Madar as the primary educational brand; place the parent company as a supporting brand. The Sharif mark is accompanied by دانشگاه صنعتی شریف / مرکز آموزش‌های آزاد. Do not add certificate or accreditation claims.
+Use the bundled Vazirmatn variable font. Headings use weight 650–780; prose 400–500. Persian is RTL; URLs, phone numbers and times use isolated bidirectional spans. Avoid tiny captions for important course facts. Use only the four portraits and five institutional/company marks explicitly supplied for the course by the user. Portraits appear in the course poster only; the website team list contains names, academic titles and university affiliations without portraits. Keep Madar as the primary educational brand; place the parent company as a supporting brand. The Sharif mark is accompanied by دانشگاه صنعتی شریف / مرکز آموزش‌های آزاد. Do not add certificate or accreditation claims.
 
 ## Layout
 
@@ -77,5 +77,29 @@ The user requested a bilingual course title and a poster direction based on the 
 
 ## CCNet and search metadata
 
-Use the supplied CCNet mark at the bottom-right of the poster footer, with its requested Persian caption below. Keep the parent company bottom-left and Sharif centered. The user requested a slightly larger Sharif mark, approximately 93px on the 1080px poster. Ali Hosseinzadeh’s visible title is پژوهشگر و متخصص تحلیل کمی, followed by دانشگاه شهید بهشتی on a separate line. Search metadata and structured data must match visible content, use the HTTPS canonical domain, and avoid invented ratings, fees or certifications. The exported JPG dimensions must be read from the file before setting social image metadata.
+Use the supplied CCNet mark at the bottom-right of the poster footer, with its requested Persian caption below. Keep the parent company bottom-left and Sharif centered. The user requested a larger Sharif mark, approximately 104px on the 1080px poster. Ali Hosseinzadeh’s visible title is پژوهشگر و متخصص تحلیل کمی, followed by دانشگاه شهید بهشتی on a separate line. Search metadata and structured data must match visible content, use the HTTPS canonical domain, and avoid invented ratings, fees or certifications. The exported JPG dimensions must be read from the file before setting social image metadata.
 
+## Registration and five-mark footer — 2026-10-29
+
+The poster is 1080 × 1530px to make room for registration and supporting marks without shrinking the original teaching content. Read footer logos from right to left: CCNet, Sharif Science and Technology Park, Sharif University (center), Alpha Risk Lab, Ara Parto (far left). Use the supplied files without retouching; the park emblem is framed with CSS and its Persian name sits below. Place only the mobile registration phone 09124199466 immediately below the registration heading, with the website below it. Omit the office landline from the poster. Keep the plain white registration placeholder in the opposite column at approximately 125px square. The five footer logos sit lower with visually balanced sizes; Sharif and park emblems are approximately 104px. The placeholder explicitly says it will receive the final QR code; it must not resemble a functioning or fabricated QR code. The site contact section includes the same registration phone alongside the existing office number. The team list contains five names with their academic titles and university affiliations, including the corrected فرزاد باطومچی. Retain source portraits for the poster, without showing them in the website team list.
+
+
+## No portrait images on the homepage
+
+The public homepage team section contains five names with their approved academic titles and university affiliations, without photos. The course card uses an HTML/SVG cover with typography and an agent diagram, rather than embedding the speaker poster JPG. Keep the approved standalone downloadable poster and its portraits separate from the homepage cover. The cover retains the navy/cyan campaign palette and local Vazirmatn typeface.
+
+## Brand query alignment
+
+Keep مَدار as the primary visible mark. The homepage search title and introduction identify the brand as مدار ایجنت; Organization and WebSite alternateName include مدار ایجنت, Madar AI Agent and Madar. Keep descriptions factual and concise; do not promise search rankings. Google indexing and ranking observations must be verified independently of source metadata.
+
+## Member name and search content — 2026-10-29
+
+Use the exact visible and structured name علی حسینی اسفیدواجانی in the homepage, course dialog and poster. Keep the existing image path and entity identifier stable and preserve the Shahid Beheshti faculty affiliation. The homepage remains free of portrait images and retains every academic title. The homepage includes a short native FAQ introduction to Madar and server-rendered descriptions of both conceptual products. Organization.logo references the 256px PNG rendered directly from the existing favicon artwork. Sitemap lastmod reflects actual content updates rather than routine rebuilds; do not add irrelevant keywords or guaranteed-rank claims.
+
+## Hybrid attendance and capacity — 2026-10-30
+
+The poster explicitly states شرکت حضوری یا آنلاین and places a restrained ظرفیت حضوری محدود badge beside the registration heading. Keep the same footer row height, mobile number, QR placeholder and five logos. No numerical seat limit is confirmed. Preserve the approved course title, dates, speaker portraits and affiliations.
+
+## Integrated student access — 2026-12-11
+
+The student login and authenticated six-session catalog live inside #learn at #student-panel on the main homepage. No separate portal, subdomain, iframe or public media URL list. student-portal.css scopes all styles to this addition; student-portal.js uses the same-origin /api endpoints. The Node service serves the complete public website and authentication together on madaraiagent.com. GitHub can retain source control; GitHub Pages alone does not execute authentication. Until the API is available, the form stays disabled and explains that access is not yet active. User records and lesson URLs stay in a private file outside the public directory and repository. Preserve all existing branding, academic titles, products and poster assets.
