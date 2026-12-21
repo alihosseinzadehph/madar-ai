@@ -238,8 +238,10 @@
         }
         throw new Error('submission-rejected');
       }
-      if (config.contactActivated !== true || activationPending) {
+      if (activationPending) {
         showStatus('درخواست اتصال فرم ارسال شد؛ فعال‌سازی دریافت ایمیل هنوز باید تأیید شود.', 'pending');
+      } else if (config.contactActivated !== true) {
+        showStatus('سرویس فرم درخواست را پذیرفت. رسیدن ایمیل هنوز تأیید نشده است. برای پیگیری فوری با شمارهٔ دفتر تماس بگیرید.', 'pending');
       } else {
         showStatus('درخواست شما با موفقیت به سرویس ارسال ایمیل تحویل شد. تیم مَدار از راه تماس درج‌شده پیگیری می‌کند.', 'success');
       }

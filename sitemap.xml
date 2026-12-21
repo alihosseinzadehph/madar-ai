@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://madaraiagent.com/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://madaraiagent.com/assets/course/poster.html</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://madaraiagent.com/</loc></url>
+  <url><loc>https://madaraiagent.com/about/</loc></url>
+  <url><loc>https://madaraiagent.com/academy/</loc></url>
+  <url><loc>https://madaraiagent.com/courses/ai-agent-engineering/</loc></url>
+  <url><loc>https://madaraiagent.com/lab/multi-agent-systems/</loc></url>
+  <url><loc>https://madaraiagent.com/products/growth/</loc></url>
+  <url><loc>https://madaraiagent.com/products/peyk/</loc></url>
+  <url><loc>https://madaraiagent.com/products/wealth/</loc></url>
+  <url><loc>https://madaraiagent.com/research/</loc></url>
+  <url><loc>https://madaraiagent.com/services/</loc></url>
 </urlset>

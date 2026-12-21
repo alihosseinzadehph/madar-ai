@@ -1,18 +1,13 @@
-# به‌روزرسانی سایت مَدار در گیت‌هاب
+# انتشار مَدار
 
-نسخهٔ جدید ورود دانشجویان روی همان GitHub Pages کار می‌کند. هیچ هاست جدید یا تغییر دامنه لازم نیست.
+۱. از ریشهٔ [مخزن اصلی](https://github.com/alihosseinzadehph/madar-ai) روی شاخهٔ main به [بارگذاری فایل‌ها](https://github.com/alihosseinzadehph/madar-ai/upload/main) بروید.
 
-۱. بستهٔ `madar-github-students-ready-20261211.zip` را دانلود و با Extract All باز کنید.
-۲. https://github.com/alihosseinzadehph/madar-ai/upload/main را باز کنید.
-۳. تمام فایل‌ها و پوشه‌های داخل بسته را با حفظ مسیرها به صفحه بکشید. خود ZIP یا پوشهٔ بیرونی را آپلود نکنید.
-۴. Commit changes را بزنید و روی main ثبت کنید. اگر فقط Propose changes دارید، تغییرات باید با Pull Request وارد main شوند.
-۵. در https://github.com/alihosseinzadehph/madar-ai/actions منتظر سبزشدن انتشار Pages بمانید.
-۶. https://madaraiagent.com/#student-panel را با Ctrl+F5 تازه کنید. با نام کاربری و رمز تعیین‌شده وارد شوید.
+۲. فایل ZIP تغییرات را از حالت فشرده خارج کنید. همهٔ محتویات داخل آن، شامل خود فایل‌های ریشه و پوشه‌ها را با هم بکشید و روی کادر بارگذاری رها کنید. پیش از ثبت، مسیرهای index.html و products/peyk/index.html را بررسی کنید. اگر ابتدای مسیر نام پوشهٔ بسته را می‌بینید، بارگذاری را از نو با محتویات پوشه انجام دهید. فایل‌های قبلی را حذف نکنید.
 
-فایل تازهٔ `assets/course/student-access.json` و `student-access.mjs` حتماً همراه HTML، CSS و JavaScript پنل آپلود شوند. اطلاعات این JSON رمزگذاری شده‌اند. فایل خصوصی `access.json` در بسته نیست و نباید منتشر شود.
+۳. خلاصهٔ تغییرات را بنویسید. با Commit changes روی main انتشار آغاز می‌شود. اگر شاخه محافظت شده است، تغییرات را در شاخهٔ جدید ثبت و درخواست ادغام ایجاد کنید. پس از ادغام، [وضعیت انتشار](https://github.com/alihosseinzadehph/madar-ai/actions) و سپس [صفحهٔ مَدار پیک](https://madaraiagent.com/products/peyk/) را بررسی کنید.
 
-`CNAME` و `.nojekyll` قبلی را حفظ کنید. برای این نسخه نیازی به تغییر DNS، GitHub Pages یا خرید هاست نیست. راهنمای قبلی سرور و زیردامنه مربوط به پیاده‌سازی کنارگذاشته‌شده است.
+۴. دامنه، CNAME، تنظیمات Pages و DNS برای این به‌روزرسانی تغییری نمی‌خواهند. به‌ویژه در ارتقاهای بعدی شناسهٔ آمار، فایل تأیید مالکیت گوگل، تنظیم فرم و کاتالوگ دانشجویان را حفظ کنید.
 
-برای تعویض جزوه، PDF تازه را با نام `notes.pdf` در ریشهٔ مخزن جایگزین کنید تا نشانی آن ثابت بماند.
+۵. روی موبایل و دسکتاپ لینک درسنامه، پنل، منو، تماس و نمودار را امتحان کنید. برای فرم، دریافت واقعی پیام را در ایمیل مقصد بررسی کنید. اگر FormSubmit نامهٔ فعال‌سازی فرستاد، آن را تأیید کنید و مجدداً تست بفرستید. فقط بعد از مشاهدهٔ پیام آزمایشی، contactActivated را در config.js به true تغییر دهید.
 
-جزئیات شیوهٔ دسترسی و محدودیت اشتراک لینک در STUDENT-ACCESS-FA.md است.
+[راهنمای رسمی بارگذاری در گیت‌هاب](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [تنظیمات HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
