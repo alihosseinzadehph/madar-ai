@@ -8,7 +8,6 @@
   const config = window.SITE_CONFIG || {};
   const fields = Object.fromEntries(['name', 'contact', 'goal', 'consent'].map(key => [key, form.elements.namedItem(key)]));
   const submit = form.querySelector('button[type="submit"]');
-  const directSubmit = document.getElementById('form-direct-submit');
   if (Object.values(fields).some(field => !field) || !submit) return;
 
   form.noValidate = true;
@@ -17,7 +16,6 @@
   let busy = false;
   const originalButtonNodes = Array.from(submit.childNodes, node => node.cloneNode(true));
   const buttonSize = { minHeight: submit.style.minHeight, minWidth: submit.style.minWidth };
-  if (directSubmit) directSubmit.textContent = 'ارسال از مسیر جایگزین';
 
   function normalizeDigits(value) {
     return value.replace(/[۰-۹٠-٩]/g, char => String(char.charCodeAt(0) - (char >= '۰' ? 1776 : 1632)));
@@ -110,7 +108,6 @@
 
   function setBusy(value) {
     busy = value;
-    if (directSubmit) directSubmit.disabled = value;
     if (value) {
       const size = submit.getBoundingClientRect();
       submit.style.minHeight = `${Math.ceil(size.height)}px`;
@@ -127,43 +124,17 @@
     }
   }
 
-  function offerDirectSubmission() {
-    if (directSubmit) directSubmit.hidden = false;
-  }
 
-  function nativeSubmission(endpoint, payload) {
-    const NativeForm = window.HTMLFormElement;
-    if (!NativeForm || typeof NativeForm.prototype.submit !== 'function') {
-      showStatus('مرورگر امکان ارسال از مسیر جایگزین را ندارد. لطفاً از شمارهٔ تماس سایت استفاده کنید.', 'error');
-      return;
-    }
-    ['_subject', '_template', 'message', 'email'].forEach(name => {
-      let input = form.querySelector(`input[data-contact-extra="${name}"]`);
-      if (payload[name] === undefined) {
-        if (input) input.remove();
-        return;
-      }
-      if (!input) {
-        input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.dataset.contactExtra = name;
-        form.append(input);
-      }
-      input.value = payload[name];
-    });
-    form.action = endpoint.replace('/ajax/', '/');
-    form.method = 'POST';
-    form.enctype = 'application/x-www-form-urlencoded';
-    setBusy(true);
-    showStatus('در حال باز کردن مسیر جایگزین ارسال؛ ممکن است سرویس تأیید امنیتی یا فعال‌سازی ایمیل بخواهد.', 'pending');
-    try {
-      NativeForm.prototype.submit.call(form);
-    } catch (_) {
-      setBusy(false);
-      showStatus('باز کردن مسیر جایگزین انجام نشد. اطلاعات شما در فرم باقی مانده است؛ دوباره تلاش کنید یا با شمارهٔ سایت تماس بگیرید.', 'error');
-    }
-  }
+
+  // Compose locally. The visitor reviews the draft and sends it in their email app.
+  const compose = document.getElementById('compose-email');
+  compose?.addEventListener('click', event => {
+    const subject = 'تماس با مَدار — ' + interestLabel();
+    const lines = [fields.goal.value.trim(), '', fields.name.value.trim(), fields.contact.value.trim()];
+    compose.href = 'mailto:ali.hosseinzadeh.ph@gmail.com?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\r\n'));
+    showStatus('در برنامهٔ ایمیل، متن را بررسی کنید و دکمهٔ ارسال را بزنید. اگر برنامه باز نشد، پیام را به نشانی ایمیل دفتر بفرستید.', 'pending');
+  });
 
   form.addEventListener('input', event => {
     clearStatus();
@@ -203,13 +174,9 @@
     };
     if (contact.email) payload.email = contact.email;
 
-    if (event.submitter && event.submitter.id === 'form-direct-submit') {
-      nativeSubmission(endpoint, payload);
-      return;
-    }
+
     if (typeof window.fetch !== 'function' || typeof window.AbortController !== 'function') {
-      showStatus('مرورگر شما ارسال در همین صفحه را پشتیبانی نمی‌کند. از دکمهٔ مسیر جایگزین استفاده کنید یا با شمارهٔ سایت تماس بگیرید.', 'error');
-      offerDirectSubmission();
+      showStatus('مرورگر شما ارسال در همین صفحه را پشتیبانی نمی‌کند. از پیوند ایمیل مستقیم استفاده کنید یا با شمارهٔ سایت تماس بگیرید.', 'error');
       return;
     }
 
@@ -236,7 +203,6 @@
       if (!response.ok || !(result?.success === true || result?.success === 'true')) {
         if (activationPending) {
           showStatus('فعال‌سازی دریافت ایمیل فرم هنوز باید تأیید شود. اطلاعات شما در فرم باقی مانده است؛ پس از فعال‌سازی دوباره ارسال کنید.', 'pending');
-          offerDirectSubmission();
           return;
         }
         throw new Error('submission-rejected');
@@ -251,9 +217,8 @@
     } catch (error) {
       const message = error.name === 'AbortError'
         ? 'ممکن است پیام رسیده باشد اما تأیید ارسال را نگرفتیم. برای جلوگیری از ارسال تکراری، با دفتر تماس بگیرید.'
-        : 'ارسال درخواست تأیید نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید؛ اطلاعات شما در فرم باقی مانده است.';
+        : 'تأیید ارسال را نگرفتیم. ممکن است درخواست رسیده باشد. برای پیگیری، با دفتر تماس بگیرید یا از ایمیل مستقیم استفاده کنید.';
       showStatus(message, 'error');
-      offerDirectSubmission();
     } finally {
       window.clearTimeout(waiting);
       window.clearTimeout(timeout);
