@@ -214,7 +214,10 @@
     }
 
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    const waiting = window.setTimeout(() => {
+      showStatus('منتظر پاسخ سرویس ایمیل هستیم. لطفاً صفحه را باز نگه دارید و دوباره ارسال نکنید.', 'pending');
+    }, 8500);
+    const timeout = window.setTimeout(() => controller.abort(), 75000);
     setBusy(true);
     showStatus('در حال ارسال درخواست…', 'pending');
     try {
@@ -243,15 +246,16 @@
       } else if (config.contactActivated !== true) {
         showStatus('سرویس فرم درخواست را پذیرفت. رسیدن ایمیل هنوز تأیید نشده است. برای پیگیری فوری با شمارهٔ دفتر تماس بگیرید.', 'pending');
       } else {
-        showStatus('درخواست شما با موفقیت به سرویس ارسال ایمیل تحویل شد. تیم مَدار از راه تماس درج‌شده پیگیری می‌کند.', 'success');
+        showStatus('سرویس ایمیل پیام شما را پذیرفت. تیم مَدار از طریق راه تماسی که نوشتید پاسخ می‌دهد.', 'success');
       }
     } catch (error) {
       const message = error.name === 'AbortError'
-        ? 'پاسخ سرویس در زمان مقرر دریافت نشد و تحویل درخواست تأیید نشده است. اطلاعات شما در فرم باقی مانده؛ لطفاً دوباره تلاش کنید.'
+        ? 'ممکن است پیام رسیده باشد اما تأیید ارسال را نگرفتیم. برای جلوگیری از ارسال تکراری، با دفتر تماس بگیرید.'
         : 'ارسال درخواست تأیید نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید؛ اطلاعات شما در فرم باقی مانده است.';
       showStatus(message, 'error');
       offerDirectSubmission();
     } finally {
+      window.clearTimeout(waiting);
       window.clearTimeout(timeout);
       setBusy(false);
     }

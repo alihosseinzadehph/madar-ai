@@ -3,7 +3,7 @@
 window.SITE_CONFIG = {
   brandName: 'مَدار',
   formEndpoint: 'https://formsubmit.co/ajax/ali.hosseinzadeh.ph@gmail.com',
-  contactActivated: false,
+  contactActivated: true,
   // Optional public token from Cloudflare Web Analytics. Never enter an API key.
   analyticsToken: '',
 };
