@@ -108,7 +108,7 @@
     && !navigator.globalPrivacyControl && navigator.doNotTrack!=='1' && location.hash!=='#student-panel'){
     const beacon=document.createElement('script');
     beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
-    beacon.defer=true;
+    beacon.type='module';
     beacon.dataset.cfBeacon=JSON.stringify({token,spa:false});
     document.body.append(beacon);
   }

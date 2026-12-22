@@ -5,5 +5,5 @@ window.SITE_CONFIG = {
   formEndpoint: 'https://formsubmit.co/ajax/ali.hosseinzadeh.ph@gmail.com',
   contactActivated: true,
   // Optional public token from Cloudflare Web Analytics. Never enter an API key.
-  analyticsToken: '',
+  analyticsToken: 'a7953f0abc474a89baa314248609320c',
 };
